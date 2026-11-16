@@ -1007,3 +1007,10 @@ tr.static { cursor: default; } tr.static:hover td { background: none; }
 .doc-room-kv { display: grid; grid-template-columns: 70px 1fr; gap: 1px 8px; font-size: 11px; margin-top: 3px; }
 .doc-room-kv span { color: var(--text-tertiary); }
 @media (max-width: 760px) { .doc-rooms { grid-template-columns: 1fr; } }
+
+/* ---------- contractor agreement and rules (Settings) ---------- */
+.terms { display: flex; flex-direction: column; gap: 4px; }
+.terms-i { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-default); font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.terms-i:last-child { border-bottom: 0; }
+.terms-i b { color: var(--text-primary); font-size: 13px; }
+.terms-n { width: 24px; height: 24px; flex: none; border-radius: var(--r-sm); background: var(--bg-brand-subtle); color: var(--text-brand); font-weight: 700; font-size: 12px; display: grid; place-items: center; }

@@ -69,6 +69,12 @@ The client has approved this design. When editing:
 - Supervisor only: decide the status, record HMRC payments, mark deadlines done, **Settings › Overseas landlords' tax** (rate, LSP's HMRC reference, reminder days). Office Admin: records where the landlord lives, uploads letters and figures, and sends **Decide tax status** to the Supervisor (request kind `Tax status`).
 - **Rooms in the Property Management Plan** (`PropertyPlan.tsx`): the plan has a Rooms section (photo, floor, size, ceiling, area in m² and sq ft, condition, flooring, heating, windows, sockets, furniture) from the Rooms tab; "No rooms recorded" is listed as a gap.
 
+## Contractor agreement and rules (Settings)
+- `src/pages/ContractorTerms.tsx` (small shared store `useTerms`), shown in **Settings** (`#/settings`) under the VAT and overseas tax settings. Supervisor only.
+- Two documents: the **contractor agreement** and the **health, safety and conduct rules**. Each has a current version, numbered sections, what changed, earlier versions (view any of them) and which version each contractor accepted.
+- **Edit and publish a new version:** edit, add, remove and reorder sections, write "what changed" (contractors see it), then publish. Every contractor is then asked to read and accept it in the Contractor portal; new contractors see it when they join.
+- Contractor KYC is photo ID, right to work, public liability insurance, trade registration and **DBS check** (photo of both sides). Bank details are not part of onboarding: the contractor adds them in their portal after joining and LSP checks them by phone.
+
 ## Rules the flows follow (from the client's flow chart)
 - Only the Supervisor creates landlords. Before creating one, check for duplicates. Plans are 10% (Management Only, no repairs included), 12%, 16% and 20%, with job limits of £150, £200 and £300 for the last three. The login email is sent from Outlook.
 - Jobs have three flows (`Jobs.tsx`, helpers `needsLandlord`, `jobLimit`, `ContractorSearch` in `shared.tsx`):

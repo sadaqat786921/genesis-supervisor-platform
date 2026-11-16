@@ -24,7 +24,8 @@ import { Records, Support } from './pages/Records';
 import { Reports } from './pages/Reports';
 import { VatSettings } from './pages/Money';
 import { Tax, TaxSettings } from './pages/Tax';
-function SettingsPage() { return <><VatSettings /><TaxSettings /></>; }
+import { ContractorTerms } from './pages/ContractorTerms';
+function SettingsPage() { return <><VatSettings /><TaxSettings /><ContractorTerms /></>; }
 
 const PAGES = { today: Today, team: TeamWork, enquiries: Enquiries, switch: Switch, landlords: Landlords, lettings: Lettings, tenants: Tenants, properties: Properties, signups: SignUps, clients: Clients, contractors: Contractors, jobs: Jobs, inspections: Inspections, approvals: Approvals, safety: Safety, rent: Rent, tax: Tax, records: Records, support: Support, reports: Reports, settings: SettingsPage };
 
