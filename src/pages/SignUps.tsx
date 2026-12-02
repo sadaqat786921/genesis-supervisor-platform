@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { UserPlus, Clock, CheckCircle2, XCircle, MessageSquareWarning, Eye, Check, X, ArrowRight, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { PackAttach, sendPack } from '../welcome';
 import { useStore } from '../store';
 import { nowStamp, type Comm, type SignUp } from '../data';
 import { ActionCard, Avatar, Bar, Btn, Card, Chip, CommsLog, DetailHead, DocRow, KV, Kpi, Note, Reason, Tabs, When, Empty } from '../ui';
@@ -51,7 +52,8 @@ function SignUpPage({ id }: { id: string }) {
     let newId = '';
     if (!contractor) { newId = 'A' + (Date.now() % 1000); s.setClients(a => [...a, { id: newId, name: x.name, contact: x.contact, email: x.email, phone: x.phone, address: x.address, status: 'Active', joined: '15 Oct 2026', terms: '30 days' }]); }
     else { newId = 'C' + (Date.now() % 1000); s.setContractors(c => [...c, { id: newId, name: x.name, type: x.kind.includes('Inspector') ? 'Site Inspector' : 'Trade', trade: x.trades ?? 'Site Inspector', contact: x.contact, email: x.email, phone: x.phone, address: x.address, areas: x.areas, joined: '15 Oct 2026', status: 'Active', kyc: x.docs, rating: 5, rate: 45, pastJobs: 0, bills: [] }]); }
-    upd({ status: 'Approved', note: newId }, `Approved ${x.name}. Login email sent.`, mail('Welcome to LSP · your Genesis login', 'Your application is approved. Use the link to set your password.'));
+    sendPack(newId, contractor ? 'Contractor' : 'Client', x.email);
+    upd({ status: 'Approved', note: newId }, `Approved ${x.name}. Login email and welcome pack sent.`, mail('Welcome to LSP · your Genesis login', 'Your application is approved. Use the link to set your password.'));
   };
   return <>
     <PageHeader crumbs={crumbsFor('signups', s.go, x.name)} back={() => s.go('signups')} title={x.name}
@@ -75,7 +77,7 @@ function SignUpPage({ id }: { id: string }) {
       <div className="col">
         {x.status === 'Approved' ? <ActionCard tone="ok" title="Approved" text={`${x.name} can log in now.`}><Btn block icon={<ArrowRight size={16} />} onClick={() => s.go(contractor ? 'contractors' : 'clients', x.note)}>Open {contractor ? 'contractor' : 'client'} record</Btn></ActionCard>
           : x.status === 'Rejected' ? <ActionCard tone="neutral" title="Rejected" text={x.note} />
-            : ok === total ? <ActionCard tone="ok" text="Every document is verified. Approve them and the login email goes out."><Btn block icon={<CheckCircle2 size={16} />} onClick={approve}>Approve and send login</Btn></ActionCard>
+            : ok === total ? <ActionCard tone="ok" text="Every document is verified. Approve them and the login email goes out with the welcome pack."><PackAttach kind={contractor ? 'Contractor' : 'Client'} /><Btn block icon={<CheckCircle2 size={16} />} onClick={approve}>Approve and send login</Btn></ActionCard>
               : <ActionCard text={blocked.length ? `${blocked.length} document${blocked.length > 1 ? 's are' : ' is'} missing, expired or rejected. Ask them to upload again.` : `Verify the ${total - ok} remaining document${total - ok > 1 ? 's' : ''} to approve.`}>
                 {blocked.length > 0 && <Btn block icon={<Mail size={16} />} onClick={() => setM('more')}>Ask for more info</Btn>}
                 <Btn block kind="outline" icon={<XCircle size={16} />} onClick={() => setM('reject')}>Reject application</Btn></ActionCard>}

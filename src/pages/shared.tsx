@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { PackAttach, sendPack } from '../welcome';
 import { Search, Check, Mail, Home, ArrowRight, Phone } from 'lucide-react';
 import { updateRecord } from '../nrl';
 import { useStore, useLookups, money, staff, type Lookups, type Route } from '../store';
@@ -134,8 +135,9 @@ export function NewLandlordModal({ onClose, prefill, onCreated, from, skipProper
     s.setLandlords(ls => [{ id, ...f, plan, start: dateLabel(start), status: 'Invite sent', bank: '—', comms: [{ id: 'cm' + Date.now(), at: nowStamp(), by: 'Sarah Khan', channel: 'Email', dir: 'out', subject: 'Your Genesis landlord login', text: 'Login email sent from Outlook.' }] }, ...ls]);
     if (prop.address) s.setProperties(ps => [{ id: 'P' + (Date.now() % 10000), address: prop.address, area: prop.area || '—', type: prop.type, beds: +prop.beds, rooms: prop.type === 'HMO' ? +prop.rooms : undefined, baths: 1, managed: true, owner: id, rent: +prop.rent || 0, status: 'Vacant', admin: f.admin, photo: prop.photo || 'images/home1.jpg', budget: +prop.budget || 0, used: 0, gas: true, added: '15 Oct 2026' }, ...ps]);
     if (abroad.v !== 'No') updateRecord(id, { abroad: abroad.v, country: abroad.country || undefined, status: 'Review pending' }, 'Sarah Khan', `New landlord. Lives outside the UK: ${abroad.v}${abroad.country ? ` (${abroad.country})` : ''}. Set to Review pending: payouts blocked until the tax status is decided.`);
-    s.log(`Created landlord ${f.name} on the ${plan}% plan${prop.address ? ` with ${prop.address}` : ''} and sent the login email`, 'Landlords');
-    s.toast(`Login email sent to ${f.email}`);
+    sendPack(id, 'Landlord', f.email);
+    s.log(`Created landlord ${f.name} on the ${plan}% plan${prop.address ? ` with ${prop.address}` : ''} and sent the login email with the welcome pack`, 'Landlords');
+    s.toast(`Login email and welcome pack sent to ${f.email}`);
     onClose();
     if (onCreated) onCreated(id); else s.go('landlords', id);
   };
@@ -176,7 +178,7 @@ export function NewLandlordModal({ onClose, prefill, onCreated, from, skipProper
     </div>}
     {step === 4 && <><Note tone="ok">Ready. The login email goes from LSP's Outlook. {firstName(f.name) || 'The landlord'} sets their own password and sees only their own homes.</Note>
       {prop.address && <div className="lrow"><div className="photo" style={{ width: 64, height: 48, backgroundImage: `url(${prop.photo || 'images/home1.jpg'})` }} /><div className="stack grow"><b>{prop.address}</b><span className="caption">{prop.area} · {money(+prop.rent || 0)} pcm · budget {money(+prop.budget || 0)}</span></div><Chip tone="ok">Added with the landlord</Chip></div>}
-      <div className="card flat" style={{ background: 'var(--bg-subtle)' }}><b>To: {f.email}</b><span className="small">Subject: Your Genesis landlord login</span><p style={{ margin: 0, lineHeight: 1.6 }}>Hello {firstName(f.name)},<br />Your Landlord Service Plans account is ready on the {plan}% plan from {dateLabel(start)}. Use the secure link below to set your password. The link expires in 48 hours.</p><span className="btn primary sm" style={{ alignSelf: 'flex-start' }}>Set my password</span></div></>}
+      <div className="card flat" style={{ background: 'var(--bg-subtle)' }}><b>To: {f.email}</b><span className="small">Subject: Welcome to LSP · your Genesis login</span><p style={{ margin: 0, lineHeight: 1.6 }}>Hello {firstName(f.name)},<br />Your Landlord Service Plans account is ready on the {plan}% plan from {dateLabel(start)}. Use the secure link below to set your password. The link expires in 48 hours.</p><span className="btn primary sm" style={{ alignSelf: 'flex-start' }}>Set my password</span><PackAttach kind="Landlord" /></div></>}
   </Modal>;
 }
 

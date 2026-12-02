@@ -100,3 +100,8 @@ The client has approved this design. When editing:
 - Rent: staff record what arrived in the bank. Part payments carry forward and trigger a reminder email.
 - Locked records (inspection reports and finished jobs) can only be unlocked with a reason. Earlier versions are kept.
 - Support access is allowed for a set time, can be stopped at any moment, and everything the support team opens is logged.
+
+## Welcome packs (`src/welcome.tsx`, same file in the Office Admin portal)
+- The Company Admin sets one pack per kind (Landlord, Tenant, Contractor, Client) in **Company Admin › Welcome packs**. `PACKS` here mirrors it; the signed contract is attached automatically after signing.
+- The pack goes out with the login email: **New landlord** step 5 (`NewLandlordModal`, shows the attached files), **Moved in** (tenant), **Sign-Ups › Approve and send login** (contractor or client). `sendPack` records it.
+- **Welcome pack** card (`PackCard`) on the landlord, tenant and contractor pages and a **Welcome pack** tab on the client page: Sent → Confirmed with date and time, Send a reminder, and a dashed "Working design" box to show the person confirming.
