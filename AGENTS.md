@@ -104,4 +104,4 @@ The client has approved this design. When editing:
 ## Welcome packs (`src/welcome.tsx`, same file in the Office Admin portal)
 - The Company Admin sets one pack per kind (Landlord, Tenant, Contractor, Client) in **Company Admin › Welcome packs**. `PACKS` here mirrors it; the signed contract is attached automatically after signing.
 - The pack goes out with the login email: **New landlord** step 5 (`NewLandlordModal`, shows the attached files), **Moved in** (tenant), **Sign-Ups › Approve and send login** (contractor or client). `sendPack` records it.
-- **Welcome pack** card (`PackCard`) on the landlord, tenant and contractor pages and a **Welcome pack** tab on the client page: Sent → Confirmed with date and time, Send a reminder, and a dashed "Working design" box to show the person confirming.
+- **Welcome pack** card (`PackCard`) on the landlord, tenant and contractor pages and a **Welcome pack** tab on the client page: Sent → Confirmed with date and time, Send a reminder. The person confirms in their own portal.
